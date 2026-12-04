@@ -944,7 +944,8 @@ a:hover { color: var(--ra-green); }
 .pl-hero::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(24,49,44,.2) 0%, rgba(24,49,44,.75) 100%);
+  /* ends in solid --ra-green-dark so the torn seam below matches exactly */
+  background: linear-gradient(180deg, rgba(24,49,44,.2) 0%, rgba(24,49,44,.75) 60%, var(--ra-green-dark) 100%);
   pointer-events: none;
 }
 .pl-hero__shape-circle {
