@@ -99,7 +99,7 @@ function head({ title, description, image, url, scanEvent, navLink = ['/playlist
         <a href="/#wholesale">Wholesale</a>
         <a href="/faq/">FAQ</a>
       </nav>
-      <a class="pl-nav-link" href="${navLink[0]}">${navLink[1]}</a>
+      <a class="btn btn--sm pl-nav-link" href="${navLink[0]}">${navLink[1]}</a>
     </div>
   </header>
 `;

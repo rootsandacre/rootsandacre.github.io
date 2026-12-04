@@ -913,20 +913,16 @@ a:hover { color: var(--ra-green); }
    scripts/build-playlist-redirects.js) ---------- */
 .pl-page { background: #fffaf3; }
 .pl-nav-link {
-  font-family: var(--ra-font-display);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  /* sized by .btn .btn--sm, same box as the homepage's "Reserve a Seat";
+     outline drawn with an inset shadow so it adds no height */
+  background: transparent;
   color: var(--ra-cream);
-  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .12em;
   white-space: nowrap;
-  padding: 9px 16px;
-  border: 1.5px solid rgba(255, 236, 211, .35);
-  border-radius: var(--ra-radius-pill);
-  transition: border-color var(--ra-duration) var(--ra-ease), color var(--ra-duration) var(--ra-ease);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 236, 211, .35);
 }
-.pl-nav-link:hover { border-color: var(--ra-gold); color: var(--ra-gold); }
+.pl-nav-link:hover { box-shadow: inset 0 0 0 1.5px var(--ra-gold); color: var(--ra-gold); }
 @media (max-width: 420px) { .site-nav__wordmark { display: none; } }
 
 .pl-hero {
