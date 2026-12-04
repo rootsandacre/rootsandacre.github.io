@@ -209,6 +209,11 @@ a:hover { color: var(--ra-green); }
   color: var(--ra-cream);
   text-transform: uppercase;
   white-space: nowrap;
+  /* Josefin Sans reserves descender space below the caps, so a centred
+     all-caps line sits high next to the symbol. Drop it by half the
+     descent (3/13 em) to centre the cap height optically. */
+  position: relative;
+  top: .115em;
 }
 .site-nav__links { display: flex; gap: 30px; }
 .site-nav__links a {

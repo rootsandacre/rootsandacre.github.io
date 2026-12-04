@@ -73,7 +73,7 @@ function head({ title, description, image, url, scanEvent, navLink = ['/playlist
   <meta property="og:url" content="${ORIGIN}${url}" />
   <meta property="og:image" content="${ORIGIN}${image}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/symbol.svg" type="image/svg+xml" />
   <link rel="preload" href="${image}" as="image" />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/css/styles.css" />

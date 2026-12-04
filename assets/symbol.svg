@@ -1,15 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130" fill="none" role="img" aria-label="Roots and Acre symbol">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 109" color="#ffd6a0" fill="none" role="img" aria-label="Roots and Acre symbol">
+  <!-- Roots & Acre mark. Geometry measured from the designer's master,
+       Assets/logo/source/with-background/SYMBOL SOLID.png (Dec 2026), and checked
+       against it pixel by pixel. Two circles, centres 1.06 r apart; stroke 0.088 r;
+       45 degree stripes running top-left to bottom-right inside the overlap.
+       Every part uses currentColor, set by the color attribute on this <svg>
+       (default apricot #ffd6a0); CSS `color:` on an inline copy overrides it. -->
   <defs>
-    <clipPath id="ra-right"><circle cx="140" cy="65" r="52"></circle></clipPath>
-    <pattern id="ra-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-      <line x1="0" y1="0" x2="0" y2="9" stroke="currentColor" stroke-width="3"></line>
-    </pattern>
+    <clipPath id="ra-a"><circle cx="54.5" cy="54.5" r="52"/></clipPath>
+    <clipPath id="ra-b"><circle cx="109.5" cy="54.5" r="52"/></clipPath>
   </defs>
-  <g style="color:#ffd6a0">
-    <circle cx="70" cy="65" r="52" stroke="currentColor" stroke-width="3.4"></circle>
-    <circle cx="140" cy="65" r="52" stroke="currentColor" stroke-width="3.4"></circle>
-    <g clip-path="url(#ra-right)">
-      <circle cx="70" cy="65" r="52" fill="url(#ra-hatch)"></circle>
+  <circle cx="54.5" cy="54.5" r="52" stroke="currentColor" stroke-width="4.6"/>
+  <circle cx="109.5" cy="54.5" r="52" stroke="currentColor" stroke-width="4.6"/>
+  <g clip-path="url(#ra-a)">
+    <g clip-path="url(#ra-b)">
+      <g fill="currentColor" transform="rotate(45 82 54.5)">
+      <rect x="-40" y="3.82" width="244" height="5.1"/>
+      <rect x="-40" y="15.76" width="244" height="5.1"/>
+      <rect x="-40" y="27.70" width="244" height="5.1"/>
+      <rect x="-40" y="39.64" width="244" height="5.1"/>
+      <rect x="-40" y="51.58" width="244" height="5.1"/>
+      <rect x="-40" y="63.52" width="244" height="5.1"/>
+      <rect x="-40" y="75.46" width="244" height="5.1"/>
+      <rect x="-40" y="87.40" width="244" height="5.1"/>
+      <rect x="-40" y="99.34" width="244" height="5.1"/>
+      </g>
     </g>
   </g>
 </svg>
