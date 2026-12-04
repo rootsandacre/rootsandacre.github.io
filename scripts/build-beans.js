@@ -114,6 +114,13 @@ const TILES = [
     title: 'The Bar & Lab',
     sub: 'Reserve a slow bar seat',
     href: waLink(WA_TEXT.en.reserve)
+  },
+  {
+    id: 'playlists',
+    badge: '4',
+    title: 'Volume 4 playlists',
+    sub: 'Drink along: nine coffees, nine playlists',
+    href: `${SITE.origin}/playlist/`
   }
 ];
 
@@ -397,6 +404,7 @@ main { display: grid; align-content: center; min-width: 0; }
 .tile--shopee    .tile__badge { background: var(--ra-apricot);  color: var(--ra-green-dark); }
 .tile--whatsapp  .tile__badge { background: var(--ra-whatsapp); color: #fff; }
 .tile--bar-lab   .tile__badge { background: var(--ra-gold);     color: var(--ra-green-dark); }
+.tile--playlists .tile__badge { background: var(--ra-cream);    color: var(--ra-green-dark); }
 
 .tile__body { flex: 1; min-width: 0; }
 .tile__title {
