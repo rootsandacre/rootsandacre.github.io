@@ -31,7 +31,14 @@
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const SITE = require('./site-facts.js');
+
+// Same cache-busting as build-pages.js: a content hash in the query string, so a
+// CSS/JS change can't be served stale against fresh HTML. Re-run after editing
+// css/styles.css or js/playlist.js.
+const ROOT = path.join(__dirname, '..');
+const v = (rel) => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
 const GA4 = (SITE.SITE || SITE).ga4Id || SITE.ga4Id;
 const ORIGIN = (SITE.SITE || SITE).origin || 'https://rootsandacre.com';
 
@@ -75,8 +82,8 @@ function head({ title, description, image, url, scanEvent, navLink = ['/playlist
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/symbol.svg" type="image/svg+xml" />
   <link rel="preload" href="${image}" as="image" />
-  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=${v('assets/fonts/fonts.css')}" />
+  <link rel="stylesheet" href="/css/styles.css?v=${v('css/styles.css')}" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -130,7 +137,7 @@ function foot() {
       <span>Volume 4 · Side A</span>
     </div>
   </footer>
-  <script src="/js/playlist.js" defer></script>
+  <script src="/js/playlist.js?v=${v('js/playlist.js')}" defer></script>
 </body>
 </html>
 `;
