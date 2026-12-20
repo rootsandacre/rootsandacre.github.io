@@ -11,8 +11,9 @@
  * Why a button and not an automatic redirect: iOS (and Android Chrome) only hand
  * a link to the installed Spotify app when a person TAPS it. A script/timer
  * redirect counts as "untrusted" and just loads the web page in the browser.
- * js/playlist.js upgrades the button's href per platform (intent:// on Android,
- * spotify: inside iOS in-app browsers like Instagram) — see the notes there.
+ * Buttons link to open.spotify.com/…?go=1; js/playlist.js swaps in an intent://
+ * URL on Android only. Never use the spotify: scheme — Instagram on iOS shows
+ * "page failed to load" for it. See the notes in js/playlist.js.
  *
  *   node scripts/build-playlist-redirects.js
  *
@@ -144,7 +145,7 @@ function foot() {
 }
 
 function spotifyAttrs(id, p, event) {
-  return `href="${SP}${p.spotify}" data-spotify="${p.spotify}" data-event="${event}" data-playlist="${id}" data-coffee="${esc(p.coffee)}"`;
+  return `href="${SP}${p.spotify}?go=1" data-spotify="${p.spotify}" data-event="${event}" data-playlist="${id}" data-coffee="${esc(p.coffee)}"`;
 }
 
 // ---- One page per coffee (QR target) -----------------------------------------

@@ -1,40 +1,34 @@
-/* Volume 4 playlist pages — open the Spotify APP, not the web player.
+/* Volume 4 playlist pages — hand off to the Spotify app where the platform allows.
  *
- * Every Spotify link on /playlist/ is a plain https://open.spotify.com/… href
- * carrying data-spotify="<playlist id>". That href is the safe default: on iOS
- * Safari and Android Chrome a TAP on it already hands off to the installed app.
- * Two places where it doesn't, and which this script patches:
+ * Every Spotify button on /playlist/ is a plain https://open.spotify.com/…?go=1
+ * href carrying data-spotify="<playlist id>". That href is what iOS gets
+ * everywhere, Instagram's in-app browser included:
  *
- *  - Android (any browser, incl. Instagram's in-app one): swap to an intent://
- *    URL. Opens the app if installed, otherwise falls back to the web player.
- *  - iOS in-app browsers (Instagram, Facebook, TikTok, Threads, LINE…): these
- *    ignore universal links, so swap to the spotify: URI scheme. If the app
- *    isn't installed nothing can open, which is why every page also shows a
- *    plain "listen in your browser" link (data-spotify-web — never rewritten).
+ *  - iOS Safari: a TAP on an open.spotify.com link opens the installed app.
+ *  - iOS in-app browsers (Instagram, Facebook, TikTok…): they keep links inside
+ *    their own web view, so the best we can do is Spotify's web page (play there,
+ *    or tap through to the app). Do NOT use the spotify: URI scheme here —
+ *    Instagram on iOS rejects it with a "page failed to load" error (Dec 2026).
+ *    `?go=1` is an undocumented Spotify parameter said to push toward the app;
+ *    harmless if ignored.
+ *
+ * Android only (any browser, incl. Instagram's in-app one): swap to an intent://
+ * URL. Opens the app if installed, otherwise falls back to the web player.
  *
  * Also sends the GA4 click event named in data-event (playlist_open /
  * playlist_hub_open) — same names as before the redesign so reports carry on.
  */
 (function () {
-  var ua = navigator.userAgent || '';
-  var android = /Android/i.test(ua);
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
-  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|musical_ly|BytedanceWebview|Threads|Twitter|Snapchat|Pinterest/i.test(ua);
-
-  function appHref(id) {
-    var web = 'https://open.spotify.com/playlist/' + id;
-    if (android) {
-      return 'intent://playlist/' + id + '#Intent;scheme=spotify;package=com.spotify.music;' +
-             'S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
-    }
-    if (ios && inApp) return 'spotify:playlist:' + id;
-    return web;
-  }
+  var android = /Android/i.test(navigator.userAgent || '');
 
   var links = document.querySelectorAll('a[data-spotify]');
   for (var i = 0; i < links.length; i++) {
     var a = links[i];
-    a.href = appHref(a.getAttribute('data-spotify'));
+    if (android) {
+      var id = a.getAttribute('data-spotify');
+      a.href = 'intent://playlist/' + id + '#Intent;scheme=spotify;package=com.spotify.music;' +
+               'S.browser_fallback_url=' + encodeURIComponent('https://open.spotify.com/playlist/' + id) + ';end';
+    }
     a.addEventListener('click', function () {
       var ev = this.getAttribute('data-event');
       if (ev && typeof window.gtag === 'function') {
