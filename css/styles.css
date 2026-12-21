@@ -206,20 +206,9 @@ a:hover { color: var(--ra-green); }
   text-decoration: none;
 }
 .site-nav__brand img { width: 30px; height: auto; display: block; flex: none; }
-.site-nav__wordmark {
-  font-family: var(--ra-font-display);
-  font-weight: 600;
-  letter-spacing: .22em;
-  font-size: 13px;
-  color: var(--ra-cream);
-  text-transform: uppercase;
-  white-space: nowrap;
-  /* Josefin Sans reserves descender space below the caps, so a centred
-     all-caps line sits high next to the symbol. Drop it by half the
-     descent (3/13 em) to centre the cap height optically. */
-  position: relative;
-  top: .115em;
-}
+/* The name is the logo artwork, not type: letters and spacing match the real
+   logo. Its box is trimmed to the letters, so it centres on the symbol. */
+.site-nav__brand .site-nav__wordmark { width: 119px; }
 .site-nav__links { display: flex; gap: 30px; }
 .site-nav__links a {
   font-family: var(--ra-font-body);
@@ -940,7 +929,7 @@ a:hover { color: var(--ra-green); }
   box-shadow: inset 0 0 0 1.5px rgba(255, 236, 211, .35);
 }
 .pl-nav-link:hover { box-shadow: inset 0 0 0 1.5px var(--ra-gold); color: var(--ra-gold); }
-@media (max-width: 420px) { .site-nav__wordmark { display: none; } }
+@media (max-width: 420px) { .site-nav__brand .site-nav__wordmark { display: none; } }
 
 .pl-hero {
   position: relative;
