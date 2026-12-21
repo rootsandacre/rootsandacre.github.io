@@ -7,7 +7,8 @@
  *  - farm / process / details / tastingNotes / houseProcess:
  *      Content/volume-4-record-drop/side-a/side-a-coffees.json (label, origin,
  *      varietals, elevation, specialSop). Elevation formatted with a comma.
- *  - notes + pull: the Roaster's notes card text, word for word,
+ *  - notes + pull: the Roaster's notes card text, word for word, except one
+ *      web-only fix (Dan, 21 Dec 2026): No. 07 "and to keep the party going",
  *      Content/volume-4-record-drop/side-a/print/card-print-ready-v24/roasters-notes-text.md
  *      (split into two paragraphs; the last sentence is the pull quote).
  *  - tracks: the live Spotify playlists, read from open.spotify.com/embed/playlist/<id>
@@ -15,8 +16,9 @@
  *      Re-check if a playlist changes.
  *  - coffee: GA4 event value; keep it unchanged so reports stay continuous.
  *  - heading / fact: website copy drafted from the roaster's notes (Dec 2026).
- *  - shop.tokopedia / shop.shopee: per-coffee listing URLs. null = link to the
- *      store front until the listing URL is filled in.
+ *  - shop.tokopedia / shop.shopee: per-coffee listings, taken 21 Dec 2026 from the
+ *      Tokopedia etalase "volume-4-side-a" and Shopee collection 279263359.
+ *      Tokopedia URLs open the 100g variant. null = link to the store front.
  *  - soldOut: true keeps the page and playlist up, swaps the buy section for a
  *      sold-out note (the QR on the bag must never dead-end).
  */
@@ -33,8 +35,8 @@ module.exports = [
     "houseProcess": false,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/finca-suprapto-vst-natural-single-origin-specialty-coffee-1739109025213482518-1739109151118886422",
+      "shopee": "https://shopee.co.id/product/1552879342/52073326898"
     },
     "heading": "Fermented in a vacuum, sweet as **cotton candy**",
     "fact": "Fermented in a tank kept below 0 bar.",
@@ -114,8 +116,8 @@ module.exports = [
     "houseProcess": true,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/gedong-alas-mt-prau-45-natural-typica-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-java-roots-and-acre-1739154303990793750-1739155652141483542",
+      "shopee": "https://shopee.co.id/product/1552879342/50673340158"
     },
     "heading": "Slow-dried for **45 days**, four hours at a time",
     "fact": "Slow-dried for 45 days on Mt. Prau.",
@@ -195,8 +197,8 @@ module.exports = [
     "houseProcess": false,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/pandansari-mt-slamet-hermetically-sealed-natural-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-java-roots-and-acre-1739155678149445142-1739155680180078102",
+      "shopee": "https://shopee.co.id/product/1552879342/57173300373"
     },
     "heading": "A modest process meets an **amazing origin**",
     "fact": "Kartika from Mt. Slamet, fermented whole in a sealed bag.",
@@ -276,8 +278,8 @@ module.exports = [
     "houseProcess": true,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/gedong-alas-mt-prau-hybrid-mossto-honey-typica-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-java-roots-and-acre-1739155709381805590-1739155710565189142",
+      "shopee": "https://shopee.co.id/product/1552879342/46423337030"
     },
     "heading": "Fermented twice, the second time **with Mossto**",
     "fact": "Fermented with Mossto, the wild-yeast juice of fermented coffee.",
@@ -357,8 +359,8 @@ module.exports = [
     "houseProcess": true,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/nikami-bener-meriah-o-x-natural-red-bourbon-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-gayo-roots-and-acre-1739155711630149142-1739155728299623958",
+      "shopee": "https://shopee.co.id/product/1552879342/53323262144"
     },
     "heading": "**Oxidized** first, then fermented",
     "fact": "Red Bourbon from Gayo, oxidized before a sealed-tank fermentation.",
@@ -438,8 +440,8 @@ module.exports = [
     "houseProcess": false,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/bunge-lungi-jagong-jeget-hermetically-sealed-natural-abyssinia-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-gayo-roots-and-acre-1739155740115961366-1739155737695258134",
+      "shopee": "https://shopee.co.id/product/1552879342/52123265506"
     },
     "heading": "An old-school varietal, done **meticulously**",
     "fact": "P88 from Jagong Jeget, Gayo, in a simple sealed natural.",
@@ -519,8 +521,8 @@ module.exports = [
     "houseProcess": false,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/gedong-alas-mt-prau-hybrid-wash-typica-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-java-roots-and-acre-1739174023631701526-1739174062764426774",
+      "shopee": "https://shopee.co.id/product/1552879342/55673304864"
     },
     "heading": "Double-fermented, then **pulped and washed**",
     "fact": "Double-fermented, then pulped and washed before drying.",
@@ -528,7 +530,7 @@ module.exports = [
       "Reaching Gedong Alas is no easy matter. Through fog and hills, down a curved alley into a sharp turn over a hiking trail. Feeling slumped and drained, we were treated to this coffee, and just like that, everything was alright.",
       "We thought it was a natural coffee; then we learned it was a double-fermented coffee that is pulped and washed before drying. This coffee is playful and bouncy, full of citric notes that remind us of lime cordial, with a soulful, throwback, dance-like floral hint."
     ],
-    "pull": "This coffee reminds us to enjoy the little things, everything is alright, and keep the party going.",
+    "pull": "This coffee reminds us to enjoy the little things, everything is alright, and to keep the party going.",
     "details": {
       "producer": "Gedong Alas",
       "origin": "Sigedong, Mt. Prau",
@@ -600,8 +602,8 @@ module.exports = [
     "houseProcess": true,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/pandansari-mt-slamet-submerged-natural-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-java-roots-and-acre-1739174062981547542-1739174105934104086",
+      "shopee": "https://shopee.co.id/product/1552879342/54623259940"
     },
     "heading": "Submerged between a **dry and a wet** fermentation",
     "fact": "Kartika from Mt. Slamet, submerged between two fermentations.",
@@ -681,8 +683,8 @@ module.exports = [
     "houseProcess": false,
     "soldOut": false,
     "shop": {
-      "tokopedia": null,
-      "shopee": null
+      "tokopedia": "https://www.tokopedia.com/roots-and-acre/gedong-alas-mt-prau-hermetically-sealed-natural-typica-single-origin-specialty-coffee-roasted-beans-biji-kopi-arabika-java-roots-and-acre-1739174106119177750-1739174108258076182",
+      "shopee": "https://shopee.co.id/product/1552879342/54873310736"
     },
     "heading": "Dried on the **village rooftops**",
     "fact": "Sealed-bag fermented, then slow-dried on Gedong Alas rooftops.",

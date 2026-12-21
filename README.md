@@ -62,7 +62,7 @@ Writes `coffee/<slug>/` (one page per coffee: roaster's notes, details, house
 process lot panel, tracklist, where to buy), `playlist/index.html` (the
 directory) and `playlist/v4a1/`–`v4a9/`. **The `v4aN` URLs are printed as QR
 codes on the coffee cards: never delete or rename them.** They forward to the
-coffee page with `?src=qr`, which makes "Open in Spotify" the lead button.
+coffee page with `?src=qr`, which makes "Playlist on Spotify" the lead button.
 
 Edit coffee data in `scripts/side-a-coffees.js` (its header says where each
 field comes from). To link a coffee's own Tokopedia/Shopee listing, fill

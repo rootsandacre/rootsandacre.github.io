@@ -11,7 +11,7 @@
  *    sitemap.xml by build-pages.js. English only (decided Dec 2026).
  *  - playlist/v4a1 … v4a9/index.html — the QR targets printed on the coffee
  *    cards. They can never change, so each one forwards to its coffee page with
- *    ?src=qr. On a QR arrival the coffee page makes "Open in Spotify" the gold
+ *    ?src=qr. On a QR arrival the coffee page makes "Playlist on Spotify" the gold
  *    button (they already hold the bag); everyone else gets "Buy this coffee".
  *  - playlist/index.html — the Instagram bio link: all nine, each card opening
  *    its coffee page, with a Play button straight to Spotify.
@@ -239,7 +239,7 @@ function coffeePage(c) {
           <li class="cf-track${i === 0 ? ' cf-track--lead' : ''}"><span class="cf-track__title">${esc(t.title)}</span><span class="cf-track__artist">${esc(t.artists)}</span></li>`).join('');
 
   const minis = others.map((o) => `
-          <li><a class="pl-mini" href="${coffeeUrl(o)}">${o.houseProcess ? '<span class="pl-mini__hpl">House process</span>' : ''}<img src="${cover(o)}" alt="" width="160" height="160" loading="lazy" decoding="async" /><span class="pl-mini__num">No. ${num(o)}</span><span class="pl-mini__name">${esc(o.farm)}</span><span class="pl-mini__process">${esc(o.process)}</span></a></li>`).join('');
+          <li><a class="pl-mini" href="${coffeeUrl(o)}">${o.houseProcess ? '<span class="pl-mini__hpl">House process lot</span>' : ''}<img src="${cover(o)}" alt="" width="160" height="160" loading="lazy" decoding="async" /><span class="pl-mini__num">No. ${num(o)}</span><span class="pl-mini__name">${esc(o.farm)}</span><span class="pl-mini__process">${esc(o.process)}</span></a></li>`).join('');
 
   return head({
     title: `${esc(c.name)} · Volume 4 Side A · Roots &amp; Acre`,
@@ -272,7 +272,7 @@ function coffeePage(c) {
           <p class="pl-lede">${esc(c.fact)} Brew a cup, press play, and let the coffee and the music meet halfway.</p>
           <div class="cf-ctas" id="cf-ctas">
             <a class="btn btn--gold btn--lg" data-cta="buy" href="#buy">${c.soldOut ? 'Sold out: see why' : 'Buy this coffee'}</a>
-            <a class="btn btn--ghost btn--lg pl-btn" data-cta="spotify" ${spotifyAttrs(c, 'playlist_open')}>${PLAY_ICON}Open in Spotify</a>
+            <a class="btn btn--ghost btn--lg pl-btn" data-cta="spotify" ${spotifyAttrs(c, 'playlist_open')}>${PLAY_ICON}Playlist on Spotify</a>
           </div>
           <script>
             /* Scanned the QR on the card (/playlist/${c.id} forwards here with ?src=qr):
@@ -373,7 +373,7 @@ function hub() {
   const items = COFFEES.map((c) => `
           <li class="pl-card">
             <a class="pl-card__cover" href="${coffeeUrl(c)}" aria-label="${esc(c.name)}: roaster's notes and playlist">
-              ${c.houseProcess ? '<span class="pl-mini__hpl">House process</span>' : ''}<img src="${cover(c)}" alt="" width="360" height="360" loading="lazy" decoding="async" />
+              ${c.houseProcess ? '<span class="pl-mini__hpl">House process lot</span>' : ''}<img src="${cover(c)}" alt="" width="360" height="360" loading="lazy" decoding="async" />
             </a>
             <div class="pl-card__body">
               <span class="pl-card__num">No. ${num(c)}</span>
