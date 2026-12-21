@@ -1303,7 +1303,11 @@ a:hover { color: var(--ra-green); }
   position: absolute; top: 8px; left: 8px;
   font-family: var(--ra-font-body); font-style: italic; font-weight: 600; font-size: 11px; line-height: 1.2;
   background: var(--ra-apricot); color: var(--ra-green-dark); padding: 3px 8px 3px 7px; border-radius: 999px;
+  /* Stay above the cover: its hover lift (transform) puts it on a new layer */
+  z-index: 2;
+  transition: transform var(--ra-duration) var(--ra-ease);
 }
+.pl-mini:hover .pl-mini__hpl { transform: translateY(-3px); }
   
 
 /* Pieces not in the mockup */
