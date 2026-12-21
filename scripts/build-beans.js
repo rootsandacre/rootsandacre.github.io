@@ -61,7 +61,8 @@ const PRELOAD_FONTS = ['josefin-sans-600-latin.woff2', 'mulish-400-latin.woff2']
 
 const COPIED_ASSETS = [
   ['assets/symbol.svg', 'assets/symbol.svg'],
-  ['assets/logo-full-apricot-trans.png', 'assets/logo-full-apricot-trans.png']
+  ['assets/logo-full-apricot-trans.png', 'assets/logo-full-apricot-trans.png'],
+  ...['tokopedia.png', 'shopee.svg', 'whatsapp.svg'].map((f) => [`assets/brands/${f}`, `assets/brands/${f}`])
 ];
 
 const LOGO = { w: 662, h: 357 }; // intrinsic px — set on the <img> so the masthead can't shift
@@ -89,21 +90,21 @@ const COPY = {
 const TILES = [
   {
     id: 'tokopedia',
-    badge: 'T',
+    logo: 'tokopedia.png',
     title: 'Tokopedia',
     sub: 'This week’s lots, delivered',
     href: SITE.tokopedia
   },
   {
     id: 'shopee',
-    badge: 'S',
+    logo: 'shopee.svg',
     title: 'Shopee',
     sub: 'Same lots, same freshness',
     href: SITE.shopee
   },
   {
     id: 'whatsapp',
-    badge: 'W',
+    logo: 'whatsapp.svg',
     title: 'WhatsApp',
     sub: 'Not sure what to pick? Ask us',
     href: waLink(WA_TEXT.en.buy)
@@ -400,9 +401,11 @@ main { display: grid; align-content: center; min-width: 0; }
   font-weight: 600;
   font-size: clamp(14px, 1.9vh, 17px);
 }
-.tile--tokopedia .tile__badge { background: var(--ra-cream);    color: var(--ra-green-dark); }
-.tile--shopee    .tile__badge { background: var(--ra-apricot);  color: var(--ra-green-dark); }
-.tile--whatsapp  .tile__badge { background: var(--ra-whatsapp); color: #fff; }
+.tile--tokopedia .tile__badge,
+.tile--shopee    .tile__badge,
+.tile--whatsapp  .tile__badge { background: var(--ra-cream); }
+/* Marketplace logos, in their official colours: never recolour them */
+.tile__badge img { width: 62%; height: 62%; object-fit: contain; }
 .tile--bar-lab   .tile__badge { background: var(--ra-gold);     color: var(--ra-green-dark); }
 .tile--playlists .tile__badge { background: var(--ra-cream);    color: var(--ra-green-dark); }
 
@@ -524,7 +527,7 @@ main { display: grid; align-content: center; min-width: 0; }
 function renderTiles() {
   return TILES.map((tile, i) => `        <a class="tile tile--${tile.id}" href="${escapeHtml(tile.href)}" style="--i:${i + 1}" data-dest="${tile.id}">
           <span class="tile__rule" aria-hidden="true"></span>
-          <span class="tile__badge" aria-hidden="true">${tile.badge}</span>
+          <span class="tile__badge" aria-hidden="true">${tile.logo ? `<img src="/assets/brands/${tile.logo}" alt="" />` : tile.badge}</span>
           <span class="tile__body">
             <span class="tile__title">${escapeHtml(tile.title)}</span>
             <span class="tile__sub">${escapeHtml(tile.sub)}</span>

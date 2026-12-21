@@ -181,12 +181,12 @@ function coffeePage(c) {
   const scanScript = `
     if (/[?&]src=qr\\b/.test(location.search)) gtag('event', 'playlist_scan', { playlist_id: '${c.id}', coffee: ${JSON.stringify(c.coffee)} });`;
 
-  const shopCard = (key, letter, label, text) => {
+  const shopCard = (key, logo, label, text) => {
     const url = c.shop[key] || SITE[key];
     const btn = c.shop[key] ? `Buy on ${label}` : `Find it on ${label}`;
     return `
           <div class="buy-card">
-            <div class="buy-card__badge buy-card__badge--${key}">${letter}</div>
+            <img class="buy-card__logo" src="/assets/brands/${logo}" alt="" width="44" height="44" />
             <div class="buy-card__title">${label}</div>
             <p>${text}</p>
             <a class="btn btn--primary btn--md" href="${esc(url)}" target="_blank" rel="noopener" ${buyAttrs(c, key)}>${btn}</a>
@@ -212,9 +212,9 @@ function coffeePage(c) {
           <h2>Buy ${nb(c.name)}</h2>
           <p>Roasted fresh in North Jakarta. Pick whichever checkout suits you; prices and bag sizes are on each listing.</p>
         </div>
-        <div class="buy__grid">${shopCard('tokopedia', 'T', 'Tokopedia', 'Order this lot for delivery anywhere in Indonesia.')}${shopCard('shopee', 'S', 'Shopee', 'Same lot, same roast. Check out through Shopee if that’s easier.')}
+        <div class="buy__grid">${shopCard('tokopedia', 'tokopedia.png', 'Tokopedia', 'Order this lot for delivery anywhere in Indonesia.')}${shopCard('shopee', 'shopee.svg', 'Shopee', 'Same lot, same roast. Check out through Shopee if that’s easier.')}
           <div class="buy-card">
-            <div class="buy-card__badge buy-card__badge--whatsapp">W</div>
+            <img class="buy-card__logo" src="/assets/brands/whatsapp.svg" alt="" width="44" height="44" />
             <div class="buy-card__title">WhatsApp</div>
             <p>Message us and we’ll sort your order directly, or help you pick between lots.</p>
             <a class="btn btn--primary btn--md" href="${esc(waLink(waText))}" target="_blank" rel="noopener" ${buyAttrs(c, 'whatsapp')}>Order on WhatsApp</a>

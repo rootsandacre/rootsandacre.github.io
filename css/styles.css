@@ -423,7 +423,7 @@ a:hover { color: var(--ra-green); }
 }
 .buy__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 .buy-card {
@@ -437,20 +437,8 @@ a:hover { color: var(--ra-green); }
   transition: box-shadow var(--ra-duration) var(--ra-ease);
 }
 .buy-card:hover { box-shadow: var(--ra-shadow-lg); }
-.buy-card__badge {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--ra-font-display);
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--ra-cream);
-}
-.buy-card__badge--tokopedia { background: var(--ra-green); }
-.buy-card__badge--shopee    { background: var(--ra-green-mid); }
-.buy-card__badge--whatsapp  { background: var(--ra-whatsapp); color: #fff; }
+/* Marketplace logos, in their official colours: never recolour them */
+.buy-card__logo { width: 44px; height: 44px; object-fit: contain; }
 .buy-card__title {
   font-family: var(--ra-font-display);
   font-weight: 600;
@@ -466,6 +454,25 @@ a:hover { color: var(--ra-green); }
   flex: 1;
 }
 .buy-card .btn { align-self: flex-start; }
+/* No room for three across: full-width rows, logo on the left */
+@media (max-width: 960px) {
+  .buy__grid { grid-template-columns: 1fr; gap: 16px; }
+  .buy-card {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 4px 20px;
+    padding: 24px 28px;
+  }
+  .buy-card__logo { grid-row: 1 / span 2; }
+  .buy-card__title { grid-column: 2; }
+  .buy-card p { grid-column: 2; }
+  .buy-card .btn { grid-column: 3; grid-row: 1 / span 2; align-self: center; min-width: 204px; text-align: center; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .buy-card { grid-template-columns: 44px 1fr; align-items: start; padding: 24px 22px; gap: 4px 16px; }
+  .buy-card .btn { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 12px; min-width: 0; }
+}
 
 /* ---------- ROASTERY NARRATIVE ---------- */
 .narrative { background: var(--ra-cream); padding: var(--ra-section-pad); }

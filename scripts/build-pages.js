@@ -764,19 +764,19 @@ ${renderNav(lang, '')}
         </div>
         <div class="buy__grid">
           <div class="buy-card">
-            <div class="buy-card__badge buy-card__badge--tokopedia">T</div>
+            <img class="buy-card__logo" src="/assets/brands/tokopedia.png" alt="" width="44" height="44" />
             <div class="buy-card__title">Tokopedia</div>
             <p>${t('buy.tokopedia.desc')}</p>
             <a class="btn btn--primary btn--md" href="${SITE.tokopedia}" target="_blank" rel="noopener">${t('buy.tokopedia.cta')}</a>
           </div>
           <div class="buy-card">
-            <div class="buy-card__badge buy-card__badge--shopee">S</div>
+            <img class="buy-card__logo" src="/assets/brands/shopee.svg" alt="" width="44" height="44" />
             <div class="buy-card__title">Shopee</div>
             <p>${t('buy.shopee.desc')}</p>
             <a class="btn btn--primary btn--md" href="${SITE.shopee}" target="_blank" rel="noopener">${t('buy.shopee.cta')}</a>
           </div>
           <div class="buy-card">
-            <div class="buy-card__badge buy-card__badge--whatsapp">W</div>
+            <img class="buy-card__logo" src="/assets/brands/whatsapp.svg" alt="" width="44" height="44" />
             <div class="buy-card__title">WhatsApp</div>
             <p>${t('buy.whatsapp.desc')}</p>
             <a class="btn btn--primary btn--md" href="${wa(lang, 'buy')}" target="_blank" rel="noopener">${t('buy.whatsapp.cta')}</a>
