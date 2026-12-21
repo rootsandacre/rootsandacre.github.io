@@ -11,9 +11,13 @@ rootsandacre.github.io/
 ├── id/index.html       # Home page, BAHASA INDONESIA (GENERATED)
 ├── faq/index.html      # FAQ page, ENGLISH (GENERATED)
 ├── id/faq/index.html   # FAQ page, BAHASA INDONESIA (GENERATED)
+├── coffee/<slug>/      # Volume 4 Side A coffee pages, English only (GENERATED)
+├── playlist/           # Side A directory + v4a1–v4a9 QR redirects (GENERATED)
 ├── scripts/
 │   ├── site-facts.js   # SINGLE SOURCE OF TRUTH for NAP/contact + entity schema
 │   ├── build-pages.js  # Renders every language page pair + sitemap from one template
+│   ├── build-side-a.js # Renders coffee/ and playlist/ (see below)
+│   ├── side-a-coffees.js # The nine Side A coffees: notes, details, tracklists, shop links
 │   └── build-beans.js  # Renders beans.rootsandacre.com into the sibling repo
 ├── 404.html            # Custom not-found page (hand-maintained)
 ├── robots.txt          # Crawlers (incl. AI crawlers) + sitemap pointer
@@ -47,6 +51,27 @@ Business facts (address, WhatsApp, store URLs, GA4 id) live in
 `beans.rootsandacre.com` read from it, so the visible NAP block, the JSON-LD
 schema, and the bio page can't disagree. Deferred/placeholder facts are tracked
 in `SEO-TODO.md`.
+
+## Volume 4 Side A — coffee pages and playlists
+
+```bash
+node scripts/build-side-a.js
+```
+
+Writes `coffee/<slug>/` (one page per coffee: roaster's notes, details, house
+process lot panel, tracklist, where to buy), `playlist/index.html` (the
+directory) and `playlist/v4a1/`–`v4a9/`. **The `v4aN` URLs are printed as QR
+codes on the coffee cards: never delete or rename them.** They forward to the
+coffee page with `?src=qr`, which makes "Open in Spotify" the lead button.
+
+Edit coffee data in `scripts/side-a-coffees.js` (its header says where each
+field comes from). To link a coffee's own Tokopedia/Shopee listing, fill
+`shop.tokopedia` / `shop.shopee`; while null the button goes to the store front.
+Sold out: set `soldOut: true`; the page and playlist stay up.
+
+The coffee pages are in `sitemap.xml` (via `build-pages.js`). After changing
+`css/styles.css` or `js/playlist.js`, re-run both `build-pages.js` and
+`build-side-a.js`: each stamps a content hash into the asset URLs.
 
 ## The bio page — beans.rootsandacre.com
 

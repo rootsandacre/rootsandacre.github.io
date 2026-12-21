@@ -40,4 +40,20 @@
       }
     });
   }
+
+  // Buy buttons on the coffee pages: coffee_buy_click, param channel =
+  // tokopedia / shopee / whatsapp.
+  var buys = document.querySelectorAll('a[data-buy]');
+  for (var j = 0; j < buys.length; j++) {
+    buys[j].addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'coffee_buy_click', {
+          channel: this.getAttribute('data-buy'),
+          playlist_id: this.getAttribute('data-playlist'),
+          coffee: this.getAttribute('data-coffee'),
+          transport_type: 'beacon'
+        });
+      }
+    });
+  }
 })();

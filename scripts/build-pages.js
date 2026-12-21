@@ -955,10 +955,17 @@ function renderSitemap() {
     <xhtml:link rel="alternate" hreflang="id" href="${pageUrl('id', slug)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('en', slug)}"/>
   </url>`).join('\n');
+  // Volume 4 Side A coffee pages (scripts/build-side-a.js). English only, so no
+  // hreflang alternates. The /playlist/ hub and QR redirects stay out.
+  const coffees = require('./side-a-coffees.js').map((c) => `  <url>
+    <loc>${SITE.origin}/coffee/${c.slug}/</loc>
+    <lastmod>${LASTMOD}</lastmod>
+  </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${body}
+${coffees}
 </urlset>
 `;
 }
