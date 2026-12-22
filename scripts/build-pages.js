@@ -24,6 +24,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { SITE, WA_TEXT, businessNode, websiteNode } = require('./site-facts');
+const SIDE_A = require('./side-a-coffees.js');
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -56,6 +58,7 @@ const T = {
 
     'nav.story': 'The Story',
     'nav.buy': 'Buy the Harvest',
+    'nav.sidea': 'Side A',
     'nav.barlab': 'The Bar & Lab',
     'nav.wholesale': 'Wholesale',
     'nav.faq': 'FAQ',
@@ -83,6 +86,11 @@ const T = {
     'pw3.desc': 'Wholesale lots and export sample kits for cafés and green buyers.',
     'pw3.cta': 'Get in touch →',
 
+    'shelf.eyebrow': 'Volume 4 · Side A',
+    'shelf.titleLine1': 'Nine coffees,',
+    'shelf.titleLine2': 'nine playlists.',
+    'shelf.para': 'Every lot in this harvest comes with a playlist picked for the cup. Choose a cover to read the roaster’s notes, meet the farm and press play.',
+    'shelf.all': 'See all nine',
     'buy.eyebrow': 'Where to find us',
     'buy.titleLine1': 'Take the harvest',
     'buy.titleLine2': 'home.',
@@ -218,6 +226,7 @@ const T = {
 
     'nav.story': 'Kisah Kami',
     'nav.buy': 'Beli Hasil Panen',
+    'nav.sidea': 'Side A',
     'nav.barlab': 'The Bar & Lab',
     'nav.wholesale': 'Grosir',
     'nav.faq': 'Pertanyaan Umum',
@@ -245,6 +254,11 @@ const T = {
     'pw3.desc': 'Lot grosir dan sample kit ekspor untuk kafe dan pembeli green bean.',
     'pw3.cta': 'Hubungi kami →',
 
+    'shelf.eyebrow': 'Volume 4 · Side A',
+    'shelf.titleLine1': 'Sembilan kopi,',
+    'shelf.titleLine2': 'sembilan playlist.',
+    'shelf.para': 'Setiap lot di panen ini punya playlist yang dipilih untuk cangkirnya. Pilih sampulnya untuk membaca catatan roaster, mengenal kebunnya, lalu tekan play.',
+    'shelf.all': 'Lihat kesembilannya',
     'buy.eyebrow': 'Tempat membeli',
     'buy.titleLine1': 'Bawa hasil panen',
     'buy.titleLine2': 'pulang.',
@@ -558,8 +572,8 @@ function renderNav(lang, slug) {
         <img class="site-nav__wordmark" src="/assets/wordmark.svg" alt="" width="119" height="10" />
       </a>
       <nav class="site-nav__links" aria-label="${t('nav.ariaPrimary')}">
-        <a href="${hh}#top">${t('nav.story')}</a>
         <a href="${hh}#buy">${t('nav.buy')}</a>
+        <a href="/playlist/">${t('nav.sidea')}</a>
         <a href="${hh}#bar-lab">${t('nav.barlab')}</a>
         <a href="${hh}#wholesale">${t('nav.wholesale')}</a>
         <a href="${hh}faq/">${t('nav.faq')}</a>
@@ -751,6 +765,22 @@ ${renderNav(lang, '')}
             <span class="pathway__cta">${t('pw3.cta')}</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ====== VOLUME 4 · SIDE A SHELF ======
+         The nine sleeves, generated from scripts/side-a-coffees.js. -->
+    <section id="side-a" class="shelf" aria-labelledby="shelf-title">
+      <div class="shelf__inner">
+        <div class="shelf__header">
+          <span class="eyebrow">${t('shelf.eyebrow')}</span>
+          <h2 id="shelf-title"><span>${t('shelf.titleLine1')}</span> <strong>${t('shelf.titleLine2')}</strong></h2>
+          <p>${t('shelf.para')}</p>
+        </div>
+        <ul class="shelf__row">${SIDE_A.map((c) => `
+          <li><a class="pl-mini" href="/coffee/${c.slug}/">${c.houseProcess ? '<span class="pl-mini__hpl">House process lot</span>' : ''}<img src="/assets/images/playlist/${c.id}.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span class="pl-mini__num">No. ${String(c.n).padStart(2, '0')}</span><span class="pl-mini__name">${escHtml(c.farm)}</span><span class="pl-mini__process">${escHtml(c.process)}</span></a></li>`).join('')}
+        </ul>
+        <p class="shelf__all"><a class="btn btn--primary btn--md" href="/playlist/">${t('shelf.all')}</a></p>
       </div>
     </section>
 
