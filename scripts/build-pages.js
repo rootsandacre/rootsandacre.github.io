@@ -66,7 +66,7 @@ const T = {
     'nav.reserve': 'Reserve a Seat',
 
     'hero.eyebrow': 'Micro-roastery & slow bar · Jakarta',
-    'hero.badge': 'vol. 04 side A is out!',
+    'hero.badge': 'volume 4 side A is live',
     'hero.titleLine1': 'From the highlands',
     'hero.titleLine2': 'to the slow bar.',
     'hero.para': 'Roots & Acre is an Indonesian micro-roastery and reservation-only slow bar in North Jakarta. We walk the islands’ finest specialty farms and roast each lot by hand in micro-batches — poured at our four-seat slow bar, or shipped fresh to your door.',
@@ -236,7 +236,7 @@ const T = {
     'nav.reserve': 'Reservasi Kursi',
 
     'hero.eyebrow': 'Micro-roastery & slow bar · Jakarta',
-    'hero.badge': 'vol. 04 side A sudah rilis!',
+    'hero.badge': 'volume 4 side A is live',
     'hero.titleLine1': 'Dari dataran tinggi',
     'hero.titleLine2': 'menuju slow bar.',
     'hero.para': 'Roots & Acre adalah micro-roastery Indonesia sekaligus slow bar khusus reservasi di Jakarta Utara. Kami menyusuri kebun-kebun specialty terbaik di berbagai pulau, lalu meracik tiap lot secara manual dalam batch kecil — diseduh di slow bar berkapasitas empat kursi, atau dikirim segar ke depan pintumu.',
