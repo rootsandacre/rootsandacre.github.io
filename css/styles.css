@@ -406,8 +406,30 @@ a:hover { color: var(--ra-green); }
 }
 .shelf h2 strong { font-weight: 600; }
 .shelf__header p { font-family: var(--ra-font-body); font-size: 17px; line-height: 1.7; color: var(--ra-text-muted); margin: 0; }
+/* Full-bleed track: holds the row and the arrows. js/shelf.js sets
+   has-more-left/right, which fade that edge to show there's more. */
+.shelf__track { position: relative; margin: 0 calc(50% - 50vw); }
+.shelf__track.has-more-right .shelf__row { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); }
+.shelf__track.has-more-left .shelf__row { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 72px), transparent); }
+.shelf__track.has-more-left.has-more-right .shelf__row { -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent); }
+.shelf__arrow {
+  position: absolute; top: 92px; z-index: 3; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  display: grid; place-items: center;
+  background: var(--ra-green); color: var(--ra-cream); box-shadow: var(--ra-shadow-md);
+  transition: opacity var(--ra-duration) var(--ra-ease), background var(--ra-duration) var(--ra-ease);
+}
+.shelf__arrow:hover { background: var(--ra-green-dark); }
+.shelf__arrow:focus-visible { outline: 2px solid var(--ra-amber-ink); outline-offset: 3px; }
+.shelf__arrow[hidden] { display: none; }
+.shelf__arrow:disabled { opacity: 0; pointer-events: none; }
+.shelf__arrow--prev { left: max(12px, calc(50vw - var(--ra-container) / 2 - 24px)); }
+.shelf__arrow--prev svg { transform: scaleX(-1); }
+.shelf__arrow--next { right: max(12px, calc(50vw - var(--ra-container) / 2 - 24px)); }
+/* Touch screens swipe; the edge fade is the hint there */
+@media (hover: none), (max-width: 640px) { .shelf__arrow { display: none; } }
 .shelf__row {
-  list-style: none; margin: 0 calc(50% - 50vw); padding: 8px max(20px, calc(50vw - var(--ra-container) / 2)) 16px;
+  list-style: none; margin: 0; padding: 8px max(20px, calc(50vw - var(--ra-container) / 2)) 16px;
   display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 20px;
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, calc(50vw - var(--ra-container) / 2));
   text-align: left; scrollbar-width: thin;

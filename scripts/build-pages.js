@@ -25,6 +25,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { SITE, WA_TEXT, businessNode, websiteNode } = require('./site-facts');
 const SIDE_A = require('./side-a-coffees.js');
+const ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const ROOT = path.join(__dirname, '..');
@@ -91,6 +92,8 @@ const T = {
     'shelf.titleLine2': 'nine playlists.',
     'shelf.para': 'Every lot in this harvest comes with a playlist picked for the cup. Choose a cover to read the roaster’s notes, meet the farm and press play.',
     'shelf.all': 'See all nine',
+    'shelf.prev': 'Previous coffees',
+    'shelf.next': 'More coffees',
     'buy.eyebrow': 'Where to find us',
     'buy.titleLine1': 'Take the harvest',
     'buy.titleLine2': 'home.',
@@ -259,6 +262,8 @@ const T = {
     'shelf.titleLine2': 'sembilan playlist.',
     'shelf.para': 'Setiap lot di panen ini punya playlist yang dipilih untuk cangkirnya. Pilih sampulnya untuk membaca catatan roaster, mengenal kebunnya, lalu tekan play.',
     'shelf.all': 'Lihat kesembilannya',
+    'shelf.prev': 'Kopi sebelumnya',
+    'shelf.next': 'Kopi lainnya',
     'buy.eyebrow': 'Tempat membeli',
     'buy.titleLine1': 'Bawa hasil panen',
     'buy.titleLine2': 'pulang.',
@@ -546,7 +551,8 @@ function renderHeadCommon(lang, { slug, title, desc, ogTitle, ogDesc, ogImageAlt
 
   <link rel="stylesheet" href="/assets/fonts/fonts.css?v=${assetVersion('assets/fonts/fonts.css')}" />
   <link rel="stylesheet" href="/css/styles.css?v=${assetVersion('css/styles.css')}" />
-  <script src="/js/i18n.js?v=${assetVersion('js/i18n.js')}" defer></script>
+  <script src="/js/i18n.js?v=${assetVersion('js/i18n.js')}" defer></script>${slug === '' ? `
+  <script src="/js/shelf.js?v=${assetVersion('js/shelf.js')}" defer></script>` : ''}
 
   <script type="application/ld+json">
 ${schemaJson}
@@ -777,9 +783,13 @@ ${renderNav(lang, '')}
           <h2 id="shelf-title"><span>${t('shelf.titleLine1')}</span> <strong>${t('shelf.titleLine2')}</strong></h2>
           <p>${t('shelf.para')}</p>
         </div>
+        <div class="shelf__track">
+        <button class="shelf__arrow shelf__arrow--prev" type="button" aria-label="${t('shelf.prev')}" hidden>${ARROW}</button>
         <ul class="shelf__row">${SIDE_A.map((c) => `
           <li><a class="pl-mini" href="/coffee/${c.slug}/">${c.houseProcess ? '<span class="pl-mini__hpl">House process lot</span>' : ''}<img src="/assets/images/playlist/${c.id}.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span class="pl-mini__num">No. ${String(c.n).padStart(2, '0')}</span><span class="pl-mini__name">${escHtml(c.farm)}</span><span class="pl-mini__process">${escHtml(c.process)}</span></a></li>`).join('')}
         </ul>
+        <button class="shelf__arrow shelf__arrow--next" type="button" aria-label="${t('shelf.next')}" hidden>${ARROW}</button>
+        </div>
         <p class="shelf__all"><a class="btn btn--primary btn--md" href="/playlist/">${t('shelf.all')}</a></p>
       </div>
     </section>
