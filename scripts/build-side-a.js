@@ -99,7 +99,6 @@ function head({ title, description, image, url, canonical, robots = 'index, foll
         <img class="site-nav__wordmark" src="/assets/wordmark.svg" alt="" width="119" height="10" />
       </a>
       <nav class="site-nav__links" aria-label="Primary">
-        <a href="/#top">The Story</a>
         <a href="/#buy">Buy the Harvest</a>
         <a href="/#bar-lab">The Bar &amp; Lab</a>
         <a href="/#wholesale">Wholesale</a>

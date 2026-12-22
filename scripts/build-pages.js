@@ -57,7 +57,6 @@ const T = {
     'nav.ariaPrimary': 'Primary',
     'nav.ariaLang': 'Language',
 
-    'nav.story': 'The Story',
     'nav.buy': 'Buy the Harvest',
     'nav.sidea': 'Side A',
     'nav.barlab': 'The Bar & Lab',
@@ -227,7 +226,6 @@ const T = {
     'nav.ariaPrimary': 'Utama',
     'nav.ariaLang': 'Bahasa',
 
-    'nav.story': 'Kisah Kami',
     'nav.buy': 'Beli Hasil Panen',
     'nav.sidea': 'Side A',
     'nav.barlab': 'The Bar & Lab',
