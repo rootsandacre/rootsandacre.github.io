@@ -314,6 +314,13 @@ a:hover { color: var(--ra-green); }
   color: var(--ra-apricot);
 }
 .hero__vol { font-size: clamp(24px, 2.6vw, 32px); }
+/* The note is the hero's link to the Side A shelf: a hand-drawn arrow
+   curls down toward it and nudges on hover. */
+a.hero__vol { text-decoration: none; white-space: nowrap; }
+.hero__vol-arrow { display: inline-block; vertical-align: -.35em; margin-left: 4px; transition: transform var(--ra-duration) var(--ra-ease); }
+a.hero__vol:hover .hero__vol-arrow,
+a.hero__vol:focus-visible .hero__vol-arrow { transform: translate(2px, 4px); }
+a.hero__vol:focus-visible { outline: 2px solid var(--ra-gold); outline-offset: 4px; border-radius: 4px; }
 .hero h1 {
   font-family: var(--ra-font-display);
   font-weight: 300;

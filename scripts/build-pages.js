@@ -66,7 +66,7 @@ const T = {
     'nav.reserve': 'Reserve a Seat',
 
     'hero.eyebrow': 'Micro-roastery & slow bar · Jakarta',
-    'hero.badge': 'harvest vol. 04',
+    'hero.badge': 'vol. 04 side A is out!',
     'hero.titleLine1': 'From the highlands',
     'hero.titleLine2': 'to the slow bar.',
     'hero.para': 'Roots & Acre is an Indonesian micro-roastery and reservation-only slow bar in North Jakarta. We walk the islands’ finest specialty farms and roast each lot by hand in micro-batches — poured at our four-seat slow bar, or shipped fresh to your door.',
@@ -236,7 +236,7 @@ const T = {
     'nav.reserve': 'Reservasi Kursi',
 
     'hero.eyebrow': 'Micro-roastery & slow bar · Jakarta',
-    'hero.badge': 'panen vol. 04',
+    'hero.badge': 'vol. 04 side A sudah rilis!',
     'hero.titleLine1': 'Dari dataran tinggi',
     'hero.titleLine2': 'menuju slow bar.',
     'hero.para': 'Roots & Acre adalah micro-roastery Indonesia sekaligus slow bar khusus reservasi di Jakarta Utara. Kami menyusuri kebun-kebun specialty terbaik di berbagai pulau, lalu meracik tiap lot secara manual dalam batch kecil — diseduh di slow bar berkapasitas empat kursi, atau dikirim segar ke depan pintumu.',
@@ -735,7 +735,7 @@ ${renderNav(lang, '')}
           <div class="hero__eyebrow-row">
             <span class="hero__rule"></span>
             <span class="hero__eyebrow">${t('hero.eyebrow')}</span>
-            <span class="hand-note hero__vol">${t('hero.badge')}</span>
+            <a class="hand-note hero__vol" href="#side-a">${t('hero.badge')}<svg class="hero__vol-arrow" viewBox="0 0 40 32" width="34" height="27" aria-hidden="true"><path d="M3 6c9-3 22-1 27 9 2 4 2 8 1 12M23 21l8 7 5-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <h1><span>${t('hero.titleLine1')}</span><br /><strong>${t('hero.titleLine2')}</strong></h1>
           <p class="hero__lede">${t('hero.para')}</p>
