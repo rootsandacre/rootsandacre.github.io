@@ -314,6 +314,9 @@ a:hover { color: var(--ra-green); }
   color: var(--ra-apricot);
 }
 .hero__vol { font-size: clamp(24px, 2.6vw, 32px); }
+/* On desktop the eyebrow and the note share one line, even where that
+   runs past the 680px text column; below 900px the note wraps under. */
+@media (min-width: 900px) { .hero__eyebrow-row { flex-wrap: nowrap; width: max-content; max-width: none; } }
 /* The note is the hero's link to the Side A shelf: a hand-drawn arrow
    curls down toward it and nudges on hover. */
 a.hero__vol, a.hero__vol:hover { color: var(--ra-ink-hand); text-decoration: none; white-space: nowrap; }
